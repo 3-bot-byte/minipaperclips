@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Paperclips</title>
+<style>
+  body { font-family: Consolas, monospace; background:#111; color:#0f0; text-align:center; }
+  button { font-size:20px; padding:10px 20px; margin:10px; background:#222; color:#0f0; border:none; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<h1>Universal Paperclips Mini</h1>
+<p>Paperclips: <span id="clips">0</span></p>
+<p>Auto-clippers: <span id="auto">0</span></p>
+
+<button id="makeClip">Make Paperclip</button>
+<button id="buyAuto">Buy Auto-Clipper (Cost: <span id="autoCost">10</span>)</button>
+
+<script>
+let clips = 0;
+let autoClippers = 0;
+let autoCost = 10;
+
+// Update display
+function updateDisplay() {
+    document.getElementById("clips").innerText = clips;
+    document.getElementById("auto").innerText = autoClippers;
+    document.getElementById("autoCost").innerText = autoCost;
+}
+
+// Make paperclip manually
+document.getElementById("makeClip").addEventListener("click", () => {
+    clips++;
+    updateDisplay();
+});
+
+// Buy auto-clipper
+document.getElementById("buyAuto").addEventListener("click", () => {
+    if(clips >= autoCost){
+        clips -= autoCost;
+        autoClippers++;
+        autoCost = Math.floor(autoCost * 1.5);
+        updateDisplay();
+    }
+});
+
+// Auto-production loop
+setInterval(() => {
+    clips += autoClippers;
+    updateDisplay();
+}, 1000);
+
+updateDisplay();
+</script>
+
+</body>
+</html>
